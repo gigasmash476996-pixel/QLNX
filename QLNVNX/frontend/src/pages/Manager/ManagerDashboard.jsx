@@ -35,6 +35,8 @@ const ManagerDashboard = () => {
       alert('Cập nhật nhân viên thành công!');
       setSelectedStaff(null); 
       fetch('http://localhost:8080/api/manager/staff-list').then(res => res.json()).then(data => setAllStaff(data));
+      fetch('http://localhost:8080/api/manager/calculate-salaries').then(res => res.json()).then(data => setSalary(data));
+      fetch('http://localhost:8080/api/manager/status-statistics').then(res => res.json()).then(data => setStatus(data));
     });
   };
   const handleAssignSchedule = (id) => {
@@ -46,6 +48,7 @@ const ManagerDashboard = () => {
     .then(() => {
       alert('Xếp lịch trực thành công!');
       setSelectedStaff(null);
+      fetch('http://localhost:8080/api/manager/staff-list').then(res => res.json()).then(data => setAllStaff(data));
     });
   };
 return (
@@ -183,7 +186,7 @@ return (
                 <tr key={index}>
                   <td><strong>{item.name}</strong></td>
                   <td><span style={{ color: item.absentDays > 0 ? 'var(--error)' : 'var(--text-muted)', fontWeight: item.absentDays > 0 ? '600' : 'normal' }}>{item.absentDays} ca</span></td>
-                  <td><span style={{ color: item.warning ? 'var(--warning)' : 'var(--text-muted)', fontWeight: item.lateDays > 0 ? '600' : 'normal' }}>{item.lateDays} ca</span></td>
+                 <td><span style={{ color: item.lateDays > 0 ? 'var(--warning)' : 'var(--text-muted)', fontWeight: item.lateDays > 0 ? '600' : 'normal' }}>{item.lateDays} ca</span></td>
                   <td><span style={{ color: 'var(--success)', fontWeight: '700' }}>{item.totalHours} giờ</span></td>
                   <td><span style={{ color: 'var(--primary)', fontWeight: '600' }}>{item.totalBonus ? item.totalBonus.toLocaleString() : 0} VND</span></td>
                   <td style={{ color: 'var(--primary)', fontWeight: '800', fontSize: '1.05rem' }}>
@@ -197,6 +200,6 @@ return (
       )}
     </div>
   );
-
+}
 export default ManagerDashboard;
 
